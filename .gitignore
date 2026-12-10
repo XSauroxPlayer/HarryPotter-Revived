@@ -1,0 +1,12 @@
+# the game and everything made from it
+*.zip
+*.iso
+Harry Potter e la Pietra Filosofale/
+game/
+dist/
+decomp/
+ghidra_project/
+scratch/
+wrapper/build/
+launcher/build/
+tools/__pycache__/
