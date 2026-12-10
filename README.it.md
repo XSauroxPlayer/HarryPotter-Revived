@@ -17,7 +17,8 @@ la DLL insieme a loro, quindi il gioco parte come sempre.
 ## Giocare
 
 1. Scarica `HarryPotter-Revived.zip` dalla pagina [Releases](../../releases) ed estrailo.
-2. Avvia `Harry Potter\HarryPotter.exe`.
+2. Avvia `Harry Potter\HarryPotter.exe`, scegli la lingua (italiano o inglese) e schermo intero o finestra, e premi
+   Gioca.
 
 Nessuna installazione, nessun CD, nessun diritto di amministratore, e nel registro non viene scritto niente.
 Salvataggi, impostazioni e log restano nella cartella del gioco.
@@ -62,6 +63,7 @@ Salvataggi, impostazioni e log restano nella cartella del gioco.
 | `[display]` | `widescreen_fov` | `1`, `0` | 0 = il campo visivo originale (taglia sopra e sotto sugli schermi larghi) |
 | `[display]` | `menus_4_3` | `1`, `0` | 0 = menu larghi quanto lo schermo (la parte bassa viene tagliata) |
 | `[display]` | `render_scale` | `0`, `1`..`4` | 0 = 3D alla risoluzione del monitor; 1 = a quella del gioco, come l'originale; 2-4 = quel fattore |
+| `[launcher]` | `ask` | `1`, `0` | 0 = `HarryPotter.exe` avvia il gioco senza chiedere (tieni premuto Maiusc per vedere di nuovo la scelta) |
 | `[port]` | `log` | `1`, `0`, `2` | `System\HPRevived.log`: 0 niente, 1 avvio e problemi, 2 tutto |
 
 Risoluzione, profondità di colore e luminosità sono impostazioni del gioco: Opzioni. Le impostazioni del motore
@@ -87,7 +89,7 @@ log o impostazioni di una partita di qualcuno. Per lo sviluppo, `python tools\bu
 | `wrapper\src\` | i sorgenti di `Window.dll` (C): `dd7_ddraw.c` / `dd7_device.c` DirectDraw e Direct3D 7, `gpu9.c` Direct3D 9 (e il passaggio della luminosità), `game.c` finestra, modalità e mouse, `widescreen.c` campo visivo e menu 4:3, `config.c` le impostazioni del motore, `main.c` hook, `test.c` test in background |
 | `wrapper\src\window.def` | le esportazioni della `Window.dll` originale, inoltrate a `WindowHP.dll` |
 | `wrapper\HPRevived.ini` | le impostazioni predefinite |
-| `launcher\` | `HarryPotter.exe`, che avvia `System\HP.exe` |
+| `launcher\` | `HarryPotter.exe`: chiede lingua e modalità dello schermo (scritte in `HPRevived.ini`), poi avvia `System\HP.exe` |
 | `tools\` | `build.py`, `make_dist.ps1`, `run_test.ps1` (test automatici), `disasm.py`, `upkg.py` (pacchetti Unreal: texture, script), script di esportazione Ghidra `ghidra\` |
 | `NOTES.md` | come funzionano il gioco e il port, e le scoperte dietro ogni correzione |
 

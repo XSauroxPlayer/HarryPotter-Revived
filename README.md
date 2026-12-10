@@ -17,7 +17,8 @@ with them, so the game starts as always.
 ## Play
 
 1. Download `HarryPotter-Revived.zip` from the [Releases](../../releases) page and extract it.
-2. Run `Harry Potter\HarryPotter.exe`.
+2. Run `Harry Potter\HarryPotter.exe`, choose the language (Italian or English) and full screen or window, and
+   press Play.
 
 No installation, no CD, no administrator rights, and nothing is written to the registry. Saves, settings and the
 logs stay in the game's folder.
@@ -60,6 +61,7 @@ logs stay in the game's folder.
 | `[display]` | `widescreen_fov` | `1`, `0` | 0 = the original's field of view (cuts the top and bottom on wide screens) |
 | `[display]` | `menus_4_3` | `1`, `0` | 0 = menus as wide as the screen (their bottom is cut) |
 | `[display]` | `render_scale` | `0`, `1`..`4` | 0 = 3D at the monitor's resolution; 1 = at the game's, as the original; 2-4 = that factor |
+| `[launcher]` | `ask` | `1`, `0` | 0 = `HarryPotter.exe` starts the game without asking (hold Shift to be asked again) |
 | `[port]` | `log` | `1`, `0`, `2` | `System\HPRevived.log`: 0 nothing, 1 start-up and problems, 2 everything |
 
 The resolution, colour depth and brightness are the game's own settings: Options. The engine's own settings are in
@@ -85,7 +87,7 @@ log or settings of someone's play. For development, `python tools\build.py --src
 | `wrapper\src\` | the sources of `Window.dll` (C): `dd7_ddraw.c` / `dd7_device.c` DirectDraw and Direct3D 7, `gpu9.c` Direct3D 9 (and the brightness pass), `game.c` window, modes and mouse, `widescreen.c` field of view and 4:3 menus, `config.c` the engine's settings, `main.c` hooks, `test.c` background tests |
 | `wrapper\src\window.def` | the original `Window.dll`'s exports, forwarded to `WindowHP.dll` |
 | `wrapper\HPRevived.ini` | the default settings |
-| `launcher\` | `HarryPotter.exe`, which starts `System\HP.exe` |
+| `launcher\` | `HarryPotter.exe`: asks the language and the display mode (written to `HPRevived.ini`), then starts `System\HP.exe` |
 | `tools\` | `build.py`, `make_dist.ps1`, `run_test.ps1` (automatic tests), `disasm.py`, `upkg.py` (Unreal packages: textures, scripts), Ghidra export script `ghidra\` |
 | `NOTES.md` | how the game and the port work, and the findings behind each fix |
 

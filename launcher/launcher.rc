@@ -1,1 +1,23 @@
-1 ICON "build/hp.ico"
+#include <windows.h>
+#include "resource.h"
+
+#ifdef HP_ICON
+IDI_GAME ICON "build/hp.ico"
+#endif
+
+/* The texts are set by launcher.c in the language chosen in the window. */
+IDD_CHOICE DIALOGEX 0, 0, 240, 111
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Harry Potter"
+FONT 9, "Segoe UI"
+BEGIN
+    GROUPBOX        "", IDC_LANG_GROUP, 7, 7, 109, 46
+    AUTORADIOBUTTON "Italiano", IDC_ITALIAN, 15, 20, 94, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "English", IDC_ENGLISH, 15, 35, 94, 10
+    GROUPBOX        "", IDC_MODE_GROUP, 124, 7, 109, 46
+    AUTORADIOBUTTON "", IDC_FULLSCREEN, 132, 20, 94, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "", IDC_WINDOW, 132, 35, 94, 10
+    AUTOCHECKBOX    "", IDC_DONT_ASK, 7, 61, 226, 20, BS_MULTILINE | BS_TOP | WS_GROUP | WS_TABSTOP
+    DEFPUSHBUTTON   "", IDOK, 129, 90, 50, 14, WS_GROUP | WS_TABSTOP
+    PUSHBUTTON      "", IDCANCEL, 183, 90, 50, 14, WS_TABSTOP
+END
